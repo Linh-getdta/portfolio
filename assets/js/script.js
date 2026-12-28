@@ -9,9 +9,10 @@ const projects = {
     result: "Đã có bản chơi được trên Windows. Trong ba lượt mô phỏng tự động, mỗi lượt thuộc một tông môn khác nhau, nhân vật đều hoàn thành 12 hồi, hạ 3 thủ lĩnh và đạt cấp 18."
   },
   study: {
-    context: "Khi nhận lại bài kiểm tra, người học biết mình được bao nhiêu điểm nhưng có thể vẫn chưa biết nên ôn phần nào trước. Mình muốn tìm cách giúp học sinh, sinh viên chọn nội dung ôn tập từ chính những lỗi đã mắc.",
-    role: "Phân tích kết quả theo từng chủ đề, tìm các lỗi thường lặp lại và xây dựng cách gợi ý bài tập phù hợp với từng người học.",
-    result: "Một báo cáo cá nhân cho biết phần kiến thức cần củng cố, thứ tự ôn tập và bài tập gợi ý. Ví dụ, nếu thường sai câu hỏi về vòng lặp, người học sẽ được gợi ý luyện cách theo dõi giá trị của biến sau mỗi lần lặp."
+    status: "15/08/2026 – nay · Trường Đại học Đại Nam",
+    context: "Điểm số cho biết kết quả một bài kiểm tra, nhưng người học vẫn cần biết nên ôn lại phần nào và học theo cách nào.",
+    role: "Mình là chủ nhiệm nhóm nghiên cứu khoa học về hệ thống AI phân tích hành vi học tập tại Trường Đại học Đại Nam.",
+    result: "Hệ thống đề xuất phương pháp học phù hợp với từng người. Ví dụ, nếu người học thường sai ở phần vòng lặp, hệ thống có thể gợi ý bài tập theo dõi giá trị của biến sau mỗi lần lặp."
   },
   game: {
     context: "Mình muốn kể một câu chuyện lịch sử Việt Nam qua góc nhìn của người chơi. Game lấy bối cảnh cuộc kháng chiến chống quân Nguyên Mông lần thứ hai, với nhân vật chính là Phạm Ngũ Lão.",
@@ -53,12 +54,12 @@ function updateNav() {
   sections.forEach((section, index) => {
     const y = section.getBoundingClientRect().top;
     if (y > limit) return;
-    if (index === 3 && y === sections[2].getBoundingClientRect().top && anchor !== links[3].hash) return;
+    if (index > 0 && y === sections[index - 1].getBoundingClientRect().top && anchor !== links[index].hash) return;
     current = index;
   });
   if (atEnd) {
     const selected = links.findIndex(a => a.hash === anchor);
-    current = selected >= 2 && sections[selected].getBoundingClientRect().top >= 0 ? selected : links.length - 1;
+    current = selected >= 0 && sections[selected].getBoundingClientRect().top >= 0 ? selected : links.length - 1;
   }
   links.forEach((link,i) => {
     if (current === i) link.setAttribute("aria-current","location");
@@ -88,7 +89,7 @@ document.querySelectorAll("[data-project]").forEach(button => {
     const playable = button.dataset.project === "nghichMenh";
     dialog.classList.toggle("has-game", playable);
     select(".progress").textContent = data.status || "Đang thực hiện";
-    select("#role-label").textContent = playable ? "Vai trò" : "Vai trò dự kiến";
+    select("#role-label").textContent = button.dataset.project === "game" ? "Vai trò dự kiến" : "Vai trò";
     select("#result-label").textContent = playable ? "Kết quả" : "Kết quả dự kiến";
     select(".demo-option").hidden = !playable;
     select(".detail-image").src = data.image || card.querySelector("img").src;
